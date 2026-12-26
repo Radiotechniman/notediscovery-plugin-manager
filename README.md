@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="app/assets/icon.png" alt="NoteDiscovery Plugin Manager Icon" width="128" height="128">
+</p>
+
 # NoteDiscovery Plugin Manager
 
 [![Test & Publish Docker Image](https://github.com/Radiotechniman/notediscovery-plugin-manager/actions/workflows/docker.yml/badge.svg)](https://github.com/Radiotechniman/notediscovery-plugin-manager/actions/workflows/docker.yml)
@@ -6,6 +10,9 @@ A lightweight, zero-dependency Python sidecar container for **[NoteDiscovery](ht
 
 > **Docker Image (Multi-Arch `linux/amd64` & `linux/arm64`):**
 > `ghcr.io/radiotechniman/notediscovery-plugin-manager:latest`
+>
+> **App Icon URL (for Homepage, Homarr, Portainer, Dockge, etc.):**
+> `https://raw.githubusercontent.com/Radiotechniman/notediscovery-plugin-manager/main/app/assets/icon.png` (or `http://<host>:8088/icon.png`)
 
 ---
 

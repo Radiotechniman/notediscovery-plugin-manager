@@ -114,6 +114,15 @@ class TestHTTPServer(unittest.TestCase):
         status, html = self._req("GET", "/", token=None)
         self.assertEqual(status, 200)
         self.assertIn("NoteDiscovery Plugin Manager", html)
+        self.assertIn("/favicon.png", html)
+
+        status, icon_data = self._req("GET", "/icon.png", token=None)
+        self.assertEqual(status, 200)
+        self.assertTrue(len(icon_data) > 100)
+
+        status, manifest = self._req("GET", "/manifest.webmanifest", token=None)
+        self.assertEqual(status, 200)
+        self.assertIn("NoteDiscovery Plugin Manager", manifest)
 
         status, health = self._req("GET", "/api/health", token=None)
         self.assertEqual(status, 200)

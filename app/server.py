@@ -21,6 +21,15 @@ from .manager import PluginManager
 
 
 WEBUI_PATH = Path(__file__).resolve().parent / "webui.html"
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+STATIC_ASSETS = {
+    "/icon.png": ("icon.png", "image/png"),
+    "/icon-192.png": ("icon-192.png", "image/png"),
+    "/favicon.png": ("favicon.png", "image/png"),
+    "/favicon.ico": ("favicon.png", "image/png"),
+    "/apple-touch-icon.png": ("icon-192.png", "image/png"),
+    "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json; charset=utf-8"),
+}
 MAX_BODY_BYTES = 2 * 1024 * 1024  # 2 MiB
 
 
@@ -67,7 +76,9 @@ class PluginManagerHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        has_cache_header = bool(extra_headers and any(k.lower() == "cache-control" for k in extra_headers))
+        if not has_cache_header:
+            self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         if extra_headers:
             for k, v in extra_headers.items():
@@ -180,6 +191,18 @@ class PluginManagerHandler(BaseHTTPRequestHandler):
                 html = WEBUI_PATH.read_bytes()
                 self._send_bytes(HTTPStatus.OK, html, "text/html; charset=utf-8")
                 return
+
+            if path in STATIC_ASSETS:
+                asset_name, content_type = STATIC_ASSETS[path]
+                asset_path = ASSETS_DIR / asset_name
+                if asset_path.exists():
+                    self._send_bytes(
+                        HTTPStatus.OK,
+                        asset_path.read_bytes(),
+                        content_type,
+                        extra_headers={"Cache-Control": "public, max-age=86400"},
+                    )
+                    return
 
             if path == "/api/health":
                 self._send_json(HTTPStatus.OK, {"ok": True, "version": __version__})

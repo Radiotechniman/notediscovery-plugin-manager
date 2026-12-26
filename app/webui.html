@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
   <title>NoteDiscovery Plugin Manager</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <style>
     :root {
       --bg: #0f172a;
@@ -99,15 +103,17 @@
       width: 44px;
       height: 44px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.5px;
+      overflow: hidden;
       flex-shrink: 0;
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+      display: block;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
 
     .brand h1 { margin: 0; font-size: 1.28rem; line-height: 1.2; }
@@ -564,7 +570,7 @@
   <div id="authScreen" class="hidden">
     <div class="auth-box">
       <div class="brand">
-        <div class="brand-icon">ND</div>
+        <div class="brand-icon"><img src="/icon-192.png" alt="NoteDiscovery Plugin Manager"></div>
         <div>
           <h1 data-i18n="auth.title">Authentication Required</h1>
           <p data-i18n="app.name">NoteDiscovery Plugin Manager</p>
@@ -580,7 +586,7 @@
   <div id="mainApp" class="container hidden">
     <header>
       <div class="brand">
-        <div class="brand-icon">ND</div>
+        <div class="brand-icon"><img src="/icon-192.png" alt="NoteDiscovery Plugin Manager"></div>
         <div>
           <h1 data-i18n="app.name">NoteDiscovery Plugin Manager</h1>
           <p data-i18n="app.subtitle">Direct-from-GitHub Plugin Sidecar</p>
