@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteDiscovery Plugin Manager</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --surface-3: #172033;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(34, 197, 94, 0.4);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.45);
+      --warn-text: #fcd34d;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --danger-border: rgba(239, 68, 68, 0.45);
+      --info-bg: rgba(59, 130, 246, 0.16);
+      --info-border: rgba(59, 130, 246, 0.45);
+      --info-text: #93c5fd;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --purple-border: rgba(168, 85, 247, 0.45);
+      --purple-text: #d8b4fe;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --info-bg: #dbeafe;
+      --info-border: #93c5fd;
+      --info-text: #1e40af;
+      --purple-bg: #f3e8ff;
+      --purple-border: #c084fc;
+      --purple-text: #6b21a8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .brand h1 { margin: 0; font-size: 1.28rem; line-height: 1.2; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, input[type="text"], input[type="password"], input[type="number"], textarea {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    textarea { font-family: var(--mono); width: 100%; resize: vertical; }
+
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.14s ease, opacity 0.14s ease, border-color 0.14s ease;
+    }
+
+    button:hover:not(:disabled) { filter: brightness(1.08); }
+    button:disabled { opacity: 0.52; cursor: not-allowed; }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.success { background: var(--success); border-color: var(--success); color: #fff; }
+    button.danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    button.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    button.sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 7px; }
+    button.icon-btn { padding: 7px 10px; }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .stat-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+    .stat-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* Banners */
+    .banner {
+      border-radius: var(--radius);
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .banner-title { font-weight: 700; font-size: 0.92rem; }
+    .banner-text { font-size: 0.84rem; opacity: 0.95; }
+
+    /* Tabs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 7px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tab-count {
+      background: rgba(255,255,255,0.16);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .search-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      max-width: 420px;
+      min-width: 200px;
+    }
+
+    .search-wrap input { width: 100%; }
+
+    /* Plugin cards */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.has-update { border-color: var(--warn-border); }
+    .card.disabled-card { opacity: 0.78; }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.04rem; font-weight: 700; margin: 0; }
+    .mono { font-family: var(--mono); font-size: 0.8rem; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .badge.green { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .badge.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .badge.red { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .badge.blue { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .badge.purple { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple-text); }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Logs */
+    .log-box {
+      background: #0b1120;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      height: 440px;
+      overflow-y: auto;
+      line-height: 1.55;
+    }
+
+    .log-line { white-space: pre-wrap; word-break: break-word; }
+    .log-ts { color: #64748b; margin-right: 8px; }
+    .log-info { color: #cbd5e1; }
+    .log-success { color: #4ade80; }
+    .log-warn { color: #fbbf24; }
+    .log-error { color: #f87171; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal.wide { max-width: 960px; }
+
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.06rem; }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .field .hint { font-size: 0.75rem; color: var(--muted); }
+
+    /* Diff viewer */
+    .diff-box {
+      background: #0b1120;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 0;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      overflow: auto;
+      max-height: 55vh;
+    }
+
+    .diff-line { padding: 1px 12px; white-space: pre; }
+    .diff-add { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .diff-del { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .diff-hunk { background: rgba(59, 130, 246, 0.18); color: #93c5fd; font-weight: 600; }
+    .diff-meta { color: #94a3b8; }
+
+    /* Scanner results */
+    .scan-item {
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .scan-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    /* Docs / Markdown */
+    .md-view {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      overflow-x: auto;
+    }
+
+    .md-view h1, .md-view h2, .md-view h3 { margin-top: 1em; margin-bottom: 0.4em; }
+    .md-view pre {
+      background: #0b1120;
+      color: #e2e8f0;
+      padding: 11px 13px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+    .md-view code {
+      font-family: var(--mono);
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.84em;
+    }
+    .md-view pre code { background: transparent; padding: 0; }
+
+    .code-block {
+      background: #0b1120;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2000;
+      max-width: 380px;
+    }
+
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.success { border-left-color: var(--success); }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.warn { border-left-color: #f59e0b; }
+
+    /* Auth overlay */
+    .auth-box {
+      max-width: 420px;
+      margin: 80px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Auth Screen -->
+  <div id="authScreen" class="hidden">
+    <div class="auth-box">
+      <div class="brand">
+        <div class="brand-icon">ND</div>
+        <div>
+          <h1 data-i18n="auth.title">Authentication Required</h1>
+          <p data-i18n="app.name">NoteDiscovery Plugin Manager</p>
+        </div>
+      </div>
+      <p class="muted" data-i18n="auth.subtitle"></p>
+      <input type="password" id="authTokenInput" data-i18n-placeholder="auth.tokenPlaceholder">
+      <button class="primary" id="authLoginBtn" data-i18n="auth.loginBtn">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="mainApp" class="container hidden">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">ND</div>
+        <div>
+          <h1 data-i18n="app.name">NoteDiscovery Plugin Manager</h1>
+          <p data-i18n="app.subtitle">Direct-from-GitHub Plugin Sidecar</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="primary" id="btnScanRepo">＋ <span data-i18n="header.scanRepo">Scan / Add Repo</span></button>
+        <button id="btnCheckUpdates">↻ <span data-i18n="header.checkUpdates">Check Updates</span></button>
+        <button id="btnRefreshCatalog">⟳ <span data-i18n="header.refreshCatalog">Refresh Catalog</span></button>
+        <button class="warn hidden" id="btnUpdateAll"></button>
+        <button class="hidden" id="btnConfigYaml">⚙ <span data-i18n="header.configYaml">config.yaml</span></button>
+        <button id="btnSettings">⚙ <span data-i18n="header.settings">Settings</span></button>
+        <select id="langSelect" aria-label="Language"></select>
+        <button class="icon-btn" id="btnTheme" title="Toggle theme">◐</button>
+        <button class="icon-btn hidden" id="btnLogout" title="Lock">🔒</button>
+      </div>
+    </header>
+
+    <!-- Restart Banner -->
+    <div id="restartBanner" class="banner warn hidden">
+      <div>
+        <div class="banner-title" data-i18n="restart.bannerTitle">NoteDiscovery restart required</div>
+        <div class="banner-text" id="restartBannerText"></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="primary sm hidden" id="btnRestartND" data-i18n="restart.restartNow">Restart NoteDiscovery</button>
+        <button class="sm" id="btnAckRestart" data-i18n="restart.acknowledge">I restarted manually</button>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- Navigation Tabs & Search -->
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="installed">
+          <span data-i18n="tabs.installed">Installed</span>
+          <span class="tab-count" id="countInstalled">0</span>
+        </button>
+        <button class="tab-btn" data-tab="available">
+          <span data-i18n="tabs.available">Catalog & Available</span>
+          <span class="tab-count" id="countAvailable">0</span>
+        </button>
+        <button class="tab-btn" data-tab="sources">
+          <span data-i18n="tabs.sources">Repo Sources</span>
+          <span class="tab-count" id="countSources">0</span>
+        </button>
+        <button class="tab-btn" data-tab="logs">
+          <span data-i18n="tabs.logs">Live Logs</span>
+        </button>
+      </div>
+
+      <div class="search-wrap" id="searchWrap">
+        <input type="text" id="searchInput" data-i18n-placeholder="common.search">
+        <select id="originFilter" class="hidden">
+          <option value="all">All</option>
+          <option value="default">Default</option>
+          <option value="source">Source</option>
+          <option value="custom">Custom</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tab Panels -->
+    <section id="panel-installed"></section>
+    <section id="panel-available" class="hidden"></section>
+    <section id="panel-sources" class="hidden"></section>
+    <section id="panel-logs" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="muted mono" id="sseStatus">SSE: connecting...</span>
+        <button class="sm" id="btnClearLogs">Clear</button>
+      </div>
+      <div class="log-box" id="logBox"></div>
+    </section>
+  </div>
+
+  <!-- MODAL: Scan Repository / Add Plugin -->
+  <div class="modal-backdrop" id="modalScanner">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2 data-i18n="scanner.title">Scan GitHub Repository / Add Plugin</h2>
+        <button class="sm" data-close="modalScanner">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin:0;" data-i18n="scanner.subtitle"></p>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 2;">
+            <label data-i18n="scanner.repoLabel">GitHub Repository or URL</label>
+            <input type="text" id="scanRepoInput" data-i18n-placeholder="scanner.repoPlaceholder">
+          </div>
+          <div class="field">
+            <label data-i18n="scanner.refLabel">Branch / Tag (optional)</label>
+            <input type="text" id="scanRefInput" data-i18n-placeholder="scanner.refPlaceholder">
+          </div>
+          <div class="field">
+            <label data-i18n="scanner.subpathLabel">Subfolder filter (optional)</label>
+            <input type="text" id="scanSubpathInput" data-i18n-placeholder="scanner.subpathPlaceholder">
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="primary" id="btnRunScan" data-i18n="scanner.scanBtn">Scan Repository</button>
+          <span class="muted" id="scanSummary"></span>
+        </div>
+        <div id="scanResults" style="display:flex; flex-direction:column; gap:9px;"></div>
+        <div id="scanPostOptions" class="hidden" style="display:flex; flex-direction:column; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; cursor:pointer;">
+            <input type="checkbox" id="scanFollowSource">
+            <span data-i18n="scanner.followAsSource">Also track this repo as a Source</span>
+          </label>
+          <div class="muted" style="font-size:0.79rem;" data-i18n="scanner.singleFileHint"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalScanner" data-i18n="common.cancel">Cancel</button>
+        <button id="btnScanAddOnly" class="hidden" data-i18n="scanner.addToCatalog">Add to Catalog Only</button>
+        <button id="btnScanInstall" class="primary hidden" data-i18n="scanner.installSelected">Install Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Diff Viewer -->
+  <div class="modal-backdrop" id="modalDiff">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2 id="diffModalTitle">Diff</h2>
+        <button class="sm" data-close="modalDiff">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="diffMeta" class="muted mono"></div>
+        <div id="diffWarn" class="banner warn hidden" style="margin:0;"></div>
+        <div id="diffContent" class="diff-box"></div>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalDiff" data-i18n="common.close">Close</button>
+        <button class="primary hidden" id="btnDiffApply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Docs & Config -->
+  <div class="modal-backdrop" id="modalDocs">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2 id="docsModalTitle">Documentation</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="sm" id="btnDocsRefresh" data-i18n="docs.refreshDocs">Re-fetch from GitHub</button>
+          <button class="sm" data-close="modalDocs">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="tabs" style="align-self:flex-start;">
+          <button class="tab-btn active" data-doctab="readme" data-i18n="docs.readmeTab">README</button>
+          <button class="tab-btn" data-doctab="config" data-i18n="docs.configTab">Config Example</button>
+          <button class="tab-btn" data-doctab="env" data-i18n="docs.envTab">Env Vars & Hooks</button>
+        </div>
+        <div id="docsPanelReadme"></div>
+        <div id="docsPanelConfig" class="hidden"></div>
+        <div id="docsPanelEnv" class="hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalDocs" data-i18n="common.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Backups & Rollback -->
+  <div class="modal-backdrop" id="modalBackups">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="backupsModalTitle">Backups</h2>
+        <button class="sm" data-close="modalBackups">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin:0;" data-i18n="backups.subtitle"></p>
+        <div id="backupsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalBackups" data-i18n="common.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Link Local Plugin -->
+  <div class="modal-backdrop" id="modalLink">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="linkModalTitle">Link Local Plugin</h2>
+        <button class="sm" data-close="modalLink">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin:0;" data-i18n="link.subtitle"></p>
+        <div class="field">
+          <label data-i18n="link.repoLabel">GitHub Repo or Blob URL</label>
+          <input type="text" id="linkRepoInput" placeholder="owner/repo or https://github.com/owner/repo/blob/main/plugin.py">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="link.filePathLabel">File path inside repo</label>
+            <input type="text" id="linkFilePathInput" placeholder="mealie_sync/mealie_sync.py">
+          </div>
+          <div class="field">
+            <label data-i18n="link.refLabel">Branch / Tag (optional)</label>
+            <input type="text" id="linkRefInput" placeholder="main">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalLink" data-i18n="common.cancel">Cancel</button>
+        <button class="primary" id="btnConfirmLink" data-i18n="link.linkBtn">Link Plugin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Repo Source -->
+  <div class="modal-backdrop" id="modalSource">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 data-i18n="sourcesModal.title">Add Repository Source</h2>
+        <button class="sm" data-close="modalSource">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin:0;" data-i18n="sourcesModal.subtitle"></p>
+        <div class="field">
+          <label data-i18n="scanner.repoLabel">GitHub Repository or URL</label>
+          <input type="text" id="sourceRepoInput" placeholder="owner/repo">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="sourcesModal.nameLabel">Display Name (optional)</label>
+            <input type="text" id="sourceNameInput">
+          </div>
+          <div class="field">
+            <label data-i18n="scanner.refLabel">Branch / Tag (optional)</label>
+            <input type="text" id="sourceRefInput" placeholder="main">
+          </div>
+          <div class="field">
+            <label data-i18n="scanner.subpathLabel">Subfolder filter (optional)</label>
+            <input type="text" id="sourceSubpathInput" placeholder="plugins/contrib">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalSource" data-i18n="common.cancel">Cancel</button>
+        <button class="primary" id="btnAddSourceConfirm" data-i18n="sourcesModal.addBtn">Add & Scan Source</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Settings -->
+  <div class="modal-backdrop" id="modalSettings">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2 data-i18n="settings.title">Settings</h2>
+        <button class="sm" data-close="modalSettings">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3 style="margin:0; font-size:0.95rem;" data-i18n="settings.general">General & GitHub</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="settings.language">Default Language</label>
+            <select id="setLang"></select>
+          </div>
+          <div class="field">
+            <label data-i18n="settings.checkInterval">Auto-check interval (minutes)</label>
+            <input type="number" id="setCheckInterval" min="0" max="10080">
+          </div>
+          <div class="field">
+            <label data-i18n="settings.maxBackups">Max backups per plugin</label>
+            <input type="number" id="setMaxBackups" min="1" max="100">
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="settings.githubToken">GitHub Personal Access Token</label>
+          <input type="password" id="setGithubToken" placeholder="ghp_...">
+          <span class="hint" id="setGithubTokenHint" data-i18n="settings.githubTokenHint"></span>
+        </div>
+        <div class="field">
+          <label data-i18n="settings.catalogUrl">Remote default_plugins.json URL</label>
+          <input type="text" id="setCatalogUrl" placeholder="https://raw.githubusercontent.com/.../default_plugins.json">
+        </div>
+
+        <h3 style="margin:8px 0 0; font-size:0.95rem;" data-i18n="settings.integrations">NoteDiscovery & Docker Sidecar</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="settings.ndUrl">NoteDiscovery URL</label>
+            <input type="text" id="setNdUrl" placeholder="http://notediscovery:8000">
+          </div>
+          <div class="field">
+            <label data-i18n="settings.ndConfig">Mounted config.yaml path</label>
+            <input type="text" id="setNdConfig" placeholder="/config/config.yaml">
+          </div>
+          <div class="field">
+            <label data-i18n="settings.ndContainer">NoteDiscovery Container Name</label>
+            <input type="text" id="setNdContainer" placeholder="notediscovery">
+          </div>
+          <div class="field">
+            <label data-i18n="settings.dockerHost">Docker Host / Socket Proxy</label>
+            <input type="text" id="setDockerHost" placeholder="http://docker-socket-proxy:2375">
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; cursor:pointer;">
+          <input type="checkbox" id="setAutoRestart">
+          <span data-i18n="settings.autoRestart">Automatically restart NoteDiscovery after plugin install/update</span>
+        </label>
+
+        <h3 style="margin:8px 0 0; font-size:0.95rem;" data-i18n="settings.webhooks">Notifications & Backups</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="settings.webhookUrl">Webhook URL</label>
+            <input type="password" id="setWebhookUrl" placeholder="https://ntfy.sh/my-topic or Discord/Homey URL">
+          </div>
+          <div class="field">
+            <label data-i18n="settings.webhookEvents">Webhook events</label>
+            <input type="text" id="setWebhookEvents" placeholder="update_available,install_succeeded,install_failed,auto_update">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="sm" id="btnTestWebhook" data-i18n="settings.testWebhook">Test Webhook</button>
+          <button class="sm" id="btnExportBackup" data-i18n="settings.exportBackup">Export Manager Config</button>
+          <button class="sm" id="btnImportBackup" data-i18n="settings.importBackup">Import Manager Config</button>
+          <input type="file" id="importBackupFile" accept=".json,application/json" class="hidden">
+        </div>
+        <div class="muted mono" id="setPathsInfo" style="font-size:0.77rem;"></div>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalSettings" data-i18n="common.cancel">Cancel</button>
+        <button class="primary" id="btnSaveSettings" data-i18n="common.save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: config.yaml Editor -->
+  <div class="modal-backdrop" id="modalConfigYaml">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2 data-i18n="configEditor.title">NoteDiscovery config.yaml</h2>
+        <button class="sm" data-close="modalConfigYaml">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="margin:0;" data-i18n="configEditor.subtitle"></p>
+        <textarea id="configYamlText" rows="20"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button data-close="modalConfigYaml" data-i18n="common.cancel">Cancel</button>
+        <button class="primary" id="btnSaveConfigYaml" data-i18n="configEditor.saveBtn">Save config.yaml</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      token: localStorage.getItem('ndpm_token') || '',
+      lang: localStorage.getItem('ndpm_lang') || '',
+      languages: ['en', 'nl'],
+      messages: {},
+      overview: null,
+      activeTab: 'installed',
+      search: '',
+      originFilter: 'all',
+      scanData: null,
+      diffPluginId: null,
+      diffForce: false,
+      docsPluginId: null,
+      linkPluginId: null,
+      sse: null,
+      authEnabled: false,
+    };
+
+    // ---------------- Theme ----------------
+    function initTheme() {
+      const saved = localStorage.getItem('ndpm_theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('ndpm_theme', next);
+    }
+
+    // ---------------- i18n ----------------
+    function t(key, params = {}) {
+      const parts = key.split('.');
+      let cur = state.messages;
+      for (const p of parts) {
+        if (cur && typeof cur === 'object' && p in cur) cur = cur[p];
+        else { cur = null; break; }
+      }
+      let out = typeof cur === 'string' ? cur : key;
+      for (const [k, v] of Object.entries(params)) {
+        out = out.replaceAll(`__${k}__`, String(v ?? ''));
+      }
+      return out;
+    }
+
+    function applyI18n() {
+      document.title = t('app.name');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+    }
+
+    async function loadLanguage(lang) {
+      const res = await fetch(`/api/i18n/${encodeURIComponent(lang)}`);
+      const data = await res.json();
+      state.lang = data.lang;
+      state.languages = data.languages || ['en', 'nl'];
+      state.messages = data.messages || {};
+      localStorage.setItem('ndpm_lang', state.lang);
+      document.documentElement.lang = state.lang;
+
+      const sel = document.getElementById('langSelect');
+      const setLang = document.getElementById('setLang');
+      [sel, setLang].forEach(dropdown => {
+        dropdown.innerHTML = '';
+        state.languages.forEach(code => {
+          const opt = document.createElement('option');
+          opt.value = code;
+          opt.textContent = code.toUpperCase();
+          if (code === state.lang) opt.selected = true;
+          dropdown.appendChild(opt);
+        });
+      });
+      applyI18n();
+      if (state.overview) renderOverview();
+    }
+
+    // ---------------- Toast & Helpers ----------------
+    function toast(msg, type = 'info') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => { el.remove(); }, 4500);
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return t('common.never');
+      try {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        return d.toLocaleString(state.lang || undefined, {
+          month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit'
+        });
+      } catch { return iso; }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // Lightweight safe Markdown renderer for README previews
+    function renderMarkdown(md) {
+      let html = esc(md);
+      // Fenced code blocks
+      html = html.replace(/```[a-zA-Z0-9_-]*\n([\s\S]*?)```/g, (_, code) => `<pre><code>${code}</code></pre>`);
+      // Headings
+      html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+      html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+      html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+      // Bold & inline code
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+      // Links (only http/https)
+      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      // Bullet points
+      html = html.replace(/^\s*[-*] (.+)$/gm, '• $1<br>');
+      // Paragraphs
+      html = html.replace(/\n\n/g, '<br><br>');
+      return html;
+    }
+
+    // ---------------- API Client ----------------
+    async function api(path, options = {}) {
+      const headers = { ...(options.headers || {}) };
+      if (state.token) headers['Authorization'] = `Bearer ${state.token}`;
+      if (options.body && typeof options.body === 'object' && !(options.body instanceof FormData)) {
+        headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify(options.body);
+      }
+      const res = await fetch(path, { ...options, headers });
+      if (res.status === 401) {
+        showAuth();
+        throw new Error(t('auth.invalidToken'));
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function showAuth() {
+      document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('mainApp').classList.add('hidden');
+      if (state.sse) { state.sse.close(); state.sse = null; }
+    }
+
+    function showMain() {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      document.getElementById('btnLogout').classList.toggle('hidden', !state.authEnabled);
+    }
+
+    // ---------------- Overview & Rendering ----------------
+    async function refreshOverview(probeLive = true) {
+      try {
+        state.overview = await api(`/api/overview?live=${probeLive ? '1' : '0'}`);
+        renderOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    function renderOverview() {
+      const ov = state.overview;
+      if (!ov) return;
+      const sum = ov.summary;
+
+      document.getElementById('countInstalled').textContent = sum.installedCount;
+      document.getElementById('countAvailable').textContent = sum.catalogCount;
+      document.getElementById('countSources').textContent = sum.sourcesCount;
+
+      // Update All button
+      const btnUpAll = document.getElementById('btnUpdateAll');
+      if (sum.updatesAvailable > 0) {
+        btnUpAll.textContent = `⬆ ${t('header.updateAll', { count: sum.updatesAvailable })}`;
+        btnUpAll.classList.remove('hidden');
+      } else {
+        btnUpAll.classList.add('hidden');
+      }
+
+      // config.yaml button
+      document.getElementById('btnConfigYaml').classList.toggle(
+        'hidden',
+        !(ov.notediscoveryConfig && ov.notediscoveryConfig.configured && ov.notediscoveryConfig.exists)
+      );
+
+      // Restart Banner
+      const banner = document.getElementById('restartBanner');
+      if (ov.restartRequired) {
+        banner.classList.remove('hidden');
+        const list = (ov.pendingRestartPlugins || []).join(', ') || 'plugins/';
+        document.getElementById('restartBannerText').textContent = t('restart.bannerText', { plugins: list });
+        document.getElementById('btnRestartND').classList.toggle('hidden', !(ov.docker && ov.docker.enabled));
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Stats Strip
+      const nd = ov.notediscovery || {};
+      const ndLabel = !nd.configured
+        ? '—'
+        : (nd.online ? `<span style="color:var(--success)">● ${esc(t('common.online'))}</span>` : `<span style="color:var(--danger)">● ${esc(t('common.offline'))}</span>`);
+      const rl = ov.githubRateLimit || {};
+      const rlSub = rl.remaining != null ? `GitHub API: ${rl.remaining}/${rl.limit}` : '';
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">${esc(t('stats.installed'))}</div>
+          <div class="stat-value">${sum.installedCount}</div>
+          <div class="stat-sub">${sum.enabledCount} ${esc(t('badges.enabled').toLowerCase())} · ${sum.disabledCount} ${esc(t('badges.disabled').toLowerCase())}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">${esc(t('stats.updates'))}</div>
+          <div class="stat-value" style="color:${sum.updatesAvailable > 0 ? 'var(--warn-text)' : 'var(--success)'}">${sum.updatesAvailable}</div>
+          <div class="stat-sub">${esc(rlSub)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">${esc(t('stats.catalog'))}</div>
+          <div class="stat-value">${sum.catalogCount}</div>
+          <div class="stat-sub">${sum.sourcesCount} ${esc(t('stats.sources').toLowerCase())}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">${esc(t('stats.notediscovery'))}</div>
+          <div class="stat-value" style="font-size:1.05rem; margin-top:6px;">${ndLabel}</div>
+          <div class="stat-sub mono">${esc(nd.url || '')}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">${esc(t('stats.lastCheck'))}</div>
+          <div class="stat-value" style="font-size:0.95rem; margin-top:6px;">${esc(fmtDate(ov.lastCheckAt))}</div>
+          <div class="stat-sub">${ov.docker && ov.docker.enabled ? `Docker: ${esc(ov.docker.container)}` : ''}</div>
+        </div>
+      `;
+
+      renderInstalledTab();
+      renderAvailableTab();
+      renderSourcesTab();
+    }
+
+    function matchesSearch(item) {
+      if (!state.search) return true;
+      const q = state.search.toLowerCase();
+      return [item.id, item.name, item.description, item.repo, item.filePath, item.sourceName]
+        .some(v => String(v || '').toLowerCase().includes(q));
+    }
+
+    function renderInstalledTab() {
+      const panel = document.getElementById('panel-installed');
+      const items = (state.overview.installed || []).filter(matchesSearch);
+      if (!items.length) {
+        panel.innerHTML = `<div class="empty-state">${esc(t('empty.installed'))}</div>`;
+        return;
+      }
+
+      panel.innerHTML = `<div class="card-list">${items.map(p => {
+        const badges = [];
+        badges.push(p.enabled
+          ? `<span class="badge green">● ${esc(t('badges.enabled'))}</span>`
+          : `<span class="badge">○ ${esc(t('badges.disabled'))}</span>`);
+        if (p.updateAvailable) badges.push(`<span class="badge warn">⬆ ${esc(t('badges.updateAvailable'))}</span>`);
+        else if (p.managed) badges.push(`<span class="badge blue">✓ ${esc(t('badges.upToDate'))}</span>`);
+        if (!p.managed) badges.push(`<span class="badge purple">${esc(t('badges.unmanaged'))}</span>`);
+        if (p.locallyModified) badges.push(`<span class="badge red">✎ ${esc(t('badges.locallyModified'))}</span>`);
+        if (!p.valid) badges.push(`<span class="badge red">⚠ ${esc(t('badges.invalidSyntax'))}</span>`);
+        if (p.pendingRestart) badges.push(`<span class="badge warn">↻ ${esc(t('badges.pendingRestart'))}</span>`);
+        if (p.hasRoutes) badges.push(`<span class="badge">${esc(t('badges.hasRoutes'))}</span>`);
+        if (p.hasConfigBlock === true) badges.push(`<span class="badge green">${esc(t('badges.configured'))}</span>`);
+        else if (p.hasConfigBlock === false) badges.push(`<span class="badge">${esc(t('badges.notConfigured'))}</span>`);
+
+        const verStr = p.installedVersion ? `v${p.installedVersion}` : (p.installedCommitSha ? p.installedCommitSha.slice(0, 7) : t('common.unknown'));
+        const remoteVerStr = p.remoteVersion ? `v${p.remoteVersion}` : (p.remoteCommitSha ? p.remoteCommitSha.slice(0, 7) : '');
+        const repoLink = p.repo ? `<a href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo)}</a>${p.filePath ? ` · <span class="mono">${esc(p.filePath)}</span>` : ''}` : '';
+
+        let liveInfo = '';
+        if (p.liveStatus && p.liveStatus.reachable && p.liveStatus.data) {
+          const d = p.liveStatus.data;
+          const parts = [];
+          if (typeof d.configured === 'boolean') parts.push(`configured: ${d.configured ? 'yes' : 'no'}`);
+          if (d.syncing) parts.push('syncing');
+          if (d.last_error) parts.push(`error: ${d.last_error}`);
+          liveInfo = `<span class="badge green">Live API${parts.length ? ': ' + esc(parts.join(' · ')) : ''}</span>`;
+        }
+
+        return `
+          <div class="card ${p.updateAvailable ? 'has-update' : ''} ${p.enabled ? '' : 'disabled-card'}">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 class="card-title">${esc(p.name)}</h3>
+                  <span class="mono muted">${esc(p.targetName)}</span>
+                  <span class="badge mono">${esc(verStr)}${p.updateAvailable && remoteVerStr ? ` → ${esc(remoteVerStr)}` : ''}</span>
+                  ${liveInfo}
+                </div>
+                ${p.description ? `<div class="muted" style="margin-top:4px;">${esc(p.description)}</div>` : ''}
+                ${p.validationError && !p.valid ? `<div style="color:var(--danger); font-size:0.82rem; margin-top:4px;">${esc(p.validationError)}</div>` : ''}
+              </div>
+              <div class="badges">${badges.join('')}</div>
+            </div>
+
+            <div class="meta-row">
+              ${repoLink ? `<span>📦 ${repoLink}</span>` : ''}
+              ${p.remoteCommitMessage ? `<span>💬 ${esc(p.remoteCommitMessage)}</span>` : ''}
+              <span>📄 ${p.lineCount} lines</span>
+            </div>
+
+            <div class="card-actions">
+              ${p.managed && p.updateAvailable ? `<button class="primary sm" onclick="doInstall('${esc(p.id)}', ${p.locallyModified})">⬆ ${esc(t('actions.update'))}</button>` : ''}
+              ${p.managed && p.installMode === 'file' ? `<button class="sm" onclick="openDiff('${esc(p.id)}')">± ${esc(t('actions.diff'))}</button>` : ''}
+              <button class="sm" onclick="openDocs('${esc(p.id)}')">📖 ${esc(t('actions.docs'))}</button>
+              <button class="sm" onclick="openBackups('${esc(p.id)}')">↺ ${esc(t('actions.backups', { count: p.backupCount }))}</button>
+              ${p.enabled
+                ? `<button class="sm" onclick="doToggleEnabled('${esc(p.id)}', false)">⏸ ${esc(t('actions.disable'))}</button>`
+                : `<button class="success sm" onclick="doToggleEnabled('${esc(p.id)}', true)">▶ ${esc(t('actions.enable'))}</button>`}
+              ${!p.managed ? `<button class="primary sm" onclick="openLinkModal('${esc(p.id)}', '${esc(p.repo)}', '${esc(p.filePath)}', '${esc(p.ref)}')">🔗 ${esc(t('actions.linkRepo'))}</button>` : ''}
+              <button class="danger sm" onclick="doUninstall('${esc(p.id)}', '${esc(p.name)}')">🗑 ${esc(t('actions.uninstall'))}</button>
+              ${p.managed ? `
+                <label class="toggle-label">
+                  <input type="checkbox" ${p.autoUpdate ? 'checked' : ''} onchange="doToggleAutoUpdate('${esc(p.id)}', this.checked)">
+                  <span>${esc(t('actions.autoUpdateToggle'))}</span>
+                </label>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function renderAvailableTab() {
+      const panel = document.getElementById('panel-available');
+      const items = (state.overview.catalog || [])
+        .filter(matchesSearch)
+        .filter(p => state.originFilter === 'all' || p.origin === state.originFilter);
+
+      if (!items.length) {
+        panel.innerHTML = `<div class="empty-state">${esc(t('empty.available'))}</div>`;
+        return;
+      }
+
+      panel.innerHTML = `<div class="card-list">${items.map(p => {
+        const originBadge = p.origin === 'default'
+          ? `<span class="badge blue">${esc(t('badges.defaultOrigin'))}</span>`
+          : p.origin === 'custom'
+            ? `<span class="badge purple">${esc(t('badges.customOrigin'))}</span>`
+            : `<span class="badge">${esc(p.sourceName || t('badges.sourceOrigin'))}</span>`;
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 class="card-title">${esc(p.name)}</h3>
+                  <span class="mono muted">${esc(p.targetName)}</span>
+                  ${p.remoteVersion ? `<span class="badge mono">v${esc(p.remoteVersion)}</span>` : ''}
+                </div>
+                ${p.description ? `<div class="muted" style="margin-top:4px;">${esc(p.description)}</div>` : ''}
+              </div>
+              <div class="badges">
+                ${p.installed ? `<span class="badge green">✓ ${esc(t('badges.installed'))}</span>` : ''}
+                ${originBadge}
+                ${p.hasRoutes ? `<span class="badge">${esc(t('badges.hasRoutes'))}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <span>📦 <a href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo)}</a></span>
+              ${p.filePath ? `<span class="mono">${esc(p.filePath)}</span>` : ''}
+              ${p.ref ? `<span class="mono">@${esc(p.ref)}</span>` : ''}
+            </div>
+
+            <div class="card-actions">
+              ${!p.installed
+                ? `<button class="primary sm" onclick="doInstall('${esc(p.id)}', false)">⬇ ${esc(t('actions.install'))}</button>`
+                : `<button class="sm" onclick="doInstall('${esc(p.id)}', false)">↻ ${esc(t('actions.reinstall'))}</button>`}
+              <button class="sm" onclick="openDocs('${esc(p.id)}')">📖 ${esc(t('actions.docs'))}</button>
+              ${p.origin === 'custom'
+                ? `<button class="danger sm" onclick="doRemoveCustom('${esc(p.id)}', '${esc(p.name)}')">✕ ${esc(t('actions.removeCustom'))}</button>`
+                : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function renderSourcesTab() {
+      const panel = document.getElementById('panel-sources');
+      const sources = state.overview.sources || [];
+      const addBar = `
+        <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+          <button class="primary sm" onclick="openModal('modalSource')">＋ ${esc(t('actions.addSource'))}</button>
+        </div>
+      `;
+      if (!sources.length) {
+        panel.innerHTML = addBar + `<div class="empty-state">${esc(t('empty.sources'))}</div>`;
+        return;
+      }
+
+      panel.innerHTML = addBar + `<div class="card-list">${sources.map(s => `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title-row">
+                <h3 class="card-title">${esc(s.name)}</h3>
+                <span class="mono muted">${esc(s.repo)}${s.subpath ? '/' + esc(s.subpath) : ''}</span>
+                ${s.ref ? `<span class="badge mono">@${esc(s.ref)}</span>` : ''}
+              </div>
+              ${s.description ? `<div class="muted" style="margin-top:4px;">${esc(s.description)}</div>` : ''}
+            </div>
+            <div class="badges">
+              <span class="badge ${s.origin === 'default' ? 'blue' : 'purple'}">${esc(s.origin === 'default' ? t('badges.defaultOrigin') : t('badges.customOrigin'))}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="primary sm" onclick="openScannerPrefilled('${esc(s.repo)}', '${esc(s.ref)}', '${esc(s.subpath)}')">🔍 ${esc(t('actions.scanThisSource'))}</button>
+            ${s.origin === 'custom' ? `<button class="danger sm" onclick="doRemoveSource('${esc(s.id)}', '${esc(s.name)}')">🗑 ${esc(t('actions.removeSource'))}</button>` : ''}
+          </div>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    // ---------------- Actions ----------------
+    async function doInstall(id, isLocallyModified) {
+      let force = false;
+      if (isLocallyModified) {
+        await openDiff(id);
+        return;
+      }
+      try {
+        toast(`${t('common.loading')} (${id})`, 'info');
+        const res = await api(`/api/plugins/${encodeURIComponent(id)}/install`, {
+          method: 'POST',
+          body: { force },
+        });
+        toast(`${res.name} ${res.version ? 'v' + res.version : ''} installed!`, 'success');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function doToggleEnabled(id, enabled) {
+      try {
+        await api(`/api/plugins/${encodeURIComponent(id)}/${enabled ? 'enable' : 'disable'}`, { method: 'POST' });
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function doToggleAutoUpdate(id, enabled) {
+      try {
+        await api(`/api/plugins/${encodeURIComponent(id)}/auto-update`, {
+          method: 'POST',
+          body: { enabled },
+        });
+        toast(`${id}: auto-update ${enabled ? 'ON' : 'OFF'}`, 'success');
+      } catch (err) {
+        toast(err.message, 'error');
+        await refreshOverview(false);
+      }
+    }
+
+    async function doUninstall(id, name) {
+      if (!confirm(t('confirm.uninstall', { name }))) return;
+      try {
+        await api(`/api/plugins/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        toast(`${name} uninstalled.`, 'success');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function doRemoveCustom(id, name) {
+      if (!confirm(t('confirm.removeCustom', { name }))) return;
+      try {
+        await api(`/api/plugins/custom/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await refreshOverview(false);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    async function doRemoveSource(id, name) {
+      if (!confirm(t('confirm.removeSource', { name }))) return;
+      try {
+        await api(`/api/sources/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        await refreshOverview(false);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    // ---------------- Repo Scanner ----------------
+    function openScannerPrefilled(repo = '', ref = '', subpath = '') {
+      document.getElementById('scanRepoInput').value = repo;
+      document.getElementById('scanRefInput').value = ref;
+      document.getElementById('scanSubpathInput').value = subpath;
+      document.getElementById('scanResults').innerHTML = '';
+      document.getElementById('scanSummary').textContent = '';
+      document.getElementById('scanPostOptions').classList.add('hidden');
+      document.getElementById('btnScanAddOnly').classList.add('hidden');
+      document.getElementById('btnScanInstall').classList.add('hidden');
+      document.getElementById('scanFollowSource').checked = false;
+      state.scanData = null;
+      openModal('modalScanner');
+      if (repo) runRepoScan();
+    }
+
+    async function runRepoScan() {
+      const repo = document.getElementById('scanRepoInput').value.trim();
+      const ref = document.getElementById('scanRefInput').value.trim();
+      const subpath = document.getElementById('scanSubpathInput').value.trim();
+      if (!repo) return;
+
+      const btn = document.getElementById('btnRunScan');
+      const summary = document.getElementById('scanSummary');
+      const container = document.getElementById('scanResults');
+      btn.disabled = true;
+      summary.textContent = t('scanner.scanning');
+      container.innerHTML = '';
+
+      try {
+        const data = await api('/api/scan', { method: 'POST', body: { repo, ref, subpath } });
+        state.scanData = data;
+        const plugins = data.plugins || [];
+        summary.textContent = t('scanner.foundCount', {
+          count: plugins.length,
+          repo: data.repo,
+          ref: data.ref,
+        });
+
+        if (!plugins.length) {
+          container.innerHTML = `<div class="empty-state">${esc(t('scanner.noneFound'))}</div>`;
+          document.getElementById('scanPostOptions').classList.add('hidden');
+          document.getElementById('btnScanAddOnly').classList.add('hidden');
+          document.getElementById('btnScanInstall').classList.add('hidden');
+          return;
+        }
+
+        const anyPreselected = plugins.some(p => p.preselected);
+        container.innerHTML = plugins.map((p, idx) => {
+          const checked = anyPreselected ? p.preselected : (plugins.length === 1);
+          return `
+            <div class="scan-item">
+              <input type="checkbox" class="scan-checkbox" data-idx="${idx}" ${checked ? 'checked' : ''}>
+              <div style="flex:1;">
+                <div class="card-title-row">
+                  <strong>${esc(p.name)}</strong>
+                  <span class="mono muted">${esc(p.filePath)}</span>
+                  ${p.version ? `<span class="badge mono">v${esc(p.version)}</span>` : ''}
+                  ${p.installed ? `<span class="badge green">${esc(t('badges.installed'))}</span>` : ''}
+                </div>
+                ${p.description ? `<div class="muted" style="font-size:0.82rem; margin-top:3px;">${esc(p.description)}</div>` : ''}
+                <div class="meta-row" style="margin-top:4px;">
+                  <span>Target: <span class="mono">${esc(p.targetName)}</span></span>
+                  ${p.readmePath ? `<span>📖 README</span>` : ''}
+                  ${p.configExamplePath ? `<span>⚙ config.example.yaml</span>` : ''}
+                  ${p.hasSiblingModules ? `
+                    <label style="display:inline-flex; align-items:center; gap:4px;">
+                      Mode:
+                      <select class="scan-mode" data-idx="${idx}" style="padding:2px 6px; font-size:0.78rem;">
+                        <option value="file" selected>Single .py file</option>
+                        <option value="directory">Full folder (${esc(p.subpath)})</option>
+                      </select>
+                    </label>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('scanPostOptions').classList.remove('hidden');
+        document.getElementById('btnScanAddOnly').classList.remove('hidden');
+        document.getElementById('btnScanInstall').classList.remove('hidden');
+      } catch (err) {
+        summary.textContent = '';
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function commitScanSelection(installNow) {
+      if (!state.scanData) return;
+      const checkedBoxes = [...document.querySelectorAll('.scan-checkbox:checked')];
+      if (!checkedBoxes.length) {
+        toast('Select at least one plugin.', 'warn');
+        return;
+      }
+
+      const btnAdd = document.getElementById('btnScanAddOnly');
+      const btnInst = document.getElementById('btnScanInstall');
+      btnAdd.disabled = true;
+      btnInst.disabled = true;
+
+      try {
+        if (document.getElementById('scanFollowSource').checked) {
+          await api('/api/sources', {
+            method: 'POST',
+            body: {
+              repo: state.scanData.repo,
+              ref: state.scanData.ref,
+              subpath: state.scanData.subpath,
+            },
+          });
+        }
+
+        for (const box of checkedBoxes) {
+          const idx = Number(box.dataset.idx);
+          const plugin = { ...state.scanData.plugins[idx] };
+          const modeSel = document.querySelector(`.scan-mode[data-idx="${idx}"]`);
+          if (modeSel) plugin.installMode = modeSel.value;
+          plugin.installNow = installNow;
+          await api('/api/plugins/custom', { method: 'POST', body: plugin });
+        }
+
+        toast(`${checkedBoxes.length} plugin(s) ${installNow ? 'installed' : 'added'}!`, 'success');
+        closeModal('modalScanner');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btnAdd.disabled = false;
+        btnInst.disabled = false;
+      }
+    }
+
+    // ---------------- Diff Viewer ----------------
+    async function openDiff(pluginId) {
+      state.diffPluginId = pluginId;
+      document.getElementById('diffModalTitle').textContent = t('diff.title', { name: pluginId });
+      document.getElementById('diffMeta').textContent = t('common.loading');
+      document.getElementById('diffContent').innerHTML = '';
+      document.getElementById('diffWarn').classList.add('hidden');
+      document.getElementById('btnDiffApply').classList.add('hidden');
+      openModal('modalDiff');
+
+      try {
+        const data = await api(`/api/plugins/${encodeURIComponent(pluginId)}/diff`);
+        document.getElementById('diffMeta').textContent = t('diff.stats', {
+          added: data.addedLines,
+          removed: data.removedLines,
+          current: data.currentVersion || 'local',
+          remote: data.remoteVersion || data.ref,
+        });
+
+        state.diffForce = Boolean(data.locallyModified);
+        if (data.locallyModified) {
+          const warn = document.getElementById('diffWarn');
+          warn.textContent = t('diff.localModWarn');
+          warn.classList.remove('hidden');
+        }
+
+        const box = document.getElementById('diffContent');
+        if (data.identical) {
+          box.innerHTML = `<div class="diff-line diff-meta">${esc(t('diff.identical'))}</div>`;
+        } else {
+          box.innerHTML = data.diff.split('\n').map(line => {
+            let cls = 'diff-line';
+            if (line.startsWith('+++') || line.startsWith('---')) cls += ' diff-meta';
+            else if (line.startsWith('+')) cls += ' diff-add';
+            else if (line.startsWith('-')) cls += ' diff-del';
+            else if (line.startsWith('@@')) cls += ' diff-hunk';
+            return `<div class="${cls}">${esc(line)}</div>`;
+          }).join('');
+
+          const btn = document.getElementById('btnDiffApply');
+          btn.textContent = data.locallyModified ? t('diff.forceUpdate') : t('diff.applyUpdate');
+          btn.className = data.locallyModified ? 'warn' : 'primary';
+          btn.classList.remove('hidden');
+        }
+      } catch (err) {
+        document.getElementById('diffContent').innerHTML = `<div class="diff-line diff-del">${esc(err.message)}</div>`;
+      }
+    }
+
+    // ---------------- Docs & Config ----------------
+    async function openDocs(pluginId, refresh = false) {
+      state.docsPluginId = pluginId;
+      document.getElementById('docsModalTitle').textContent = t('docs.title', { name: pluginId });
+      document.getElementById('docsPanelReadme').innerHTML = `<div class="muted">${esc(t('common.loading'))}</div>`;
+      openModal('modalDocs');
+
+      try {
+        const data = await api(`/api/plugins/${encodeURIComponent(pluginId)}/docs?refresh=${refresh ? '1' : '0'}`);
+        document.getElementById('docsModalTitle').textContent = t('docs.title', { name: data.name || pluginId });
+
+        document.getElementById('docsPanelReadme').innerHTML = data.readme
+          ? `<div class="md-view">${renderMarkdown(data.readme)}</div>`
+          : `<div class="empty-state">${esc(t('docs.noReadme'))}</div>`;
+
+        if (data.configExample) {
+          document.getElementById('docsPanelConfig').innerHTML = `
+            <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+              <button class="sm" id="btnCopyCfgExample">📋 ${esc(t('common.copy'))}</button>
+            </div>
+            <pre class="code-block">${esc(data.configExample)}</pre>
+          `;
+          document.getElementById('btnCopyCfgExample').onclick = () => {
+            navigator.clipboard.writeText(data.configExample);
+            toast(t('common.copied'), 'success');
+          };
+        } else {
+          document.getElementById('docsPanelConfig').innerHTML = `<div class="empty-state">${esc(t('docs.noConfig'))}</div>`;
+        }
+
+        const envHtml = (data.envVars && data.envVars.length)
+          ? `<div class="badges">${data.envVars.map(v => `<span class="badge mono">${esc(v)}</span>`).join('')}</div>`
+          : `<div class="muted">—</div>`;
+        const hooksHtml = (data.hooks && data.hooks.length)
+          ? `<div class="badges">${data.hooks.map(h => `<span class="badge blue mono">${esc(h)}</span>`).join('')}</div>`
+          : `<div class="muted">—</div>`;
+        const docHtml = data.docstring
+          ? `<pre class="code-block">${esc(data.docstring)}</pre>`
+          : `<div class="muted">—</div>`;
+
+        document.getElementById('docsPanelEnv').innerHTML = `
+          <h3 style="margin:4px 0 6px; font-size:0.9rem;">${esc(t('docs.envVarsHeading'))}</h3>
+          ${envHtml}
+          <h3 style="margin:14px 0 6px; font-size:0.9rem;">${esc(t('docs.hooksHeading'))}</h3>
+          ${hooksHtml}
+          <h3 style="margin:14px 0 6px; font-size:0.9rem;">${esc(t('docs.docstringHeading'))}</h3>
+          ${docHtml}
+        `;
+      } catch (err) {
+        document.getElementById('docsPanelReadme').innerHTML = `<div class="empty-state">${esc(err.message)}</div>`;
+      }
+    }
+
+    // ---------------- Backups & Rollback ----------------
+    async function openBackups(pluginId) {
+      document.getElementById('backupsModalTitle').textContent = t('backups.title', { name: pluginId });
+      const listEl = document.getElementById('backupsList');
+      listEl.innerHTML = `<div class="muted">${esc(t('common.loading'))}</div>`;
+      openModal('modalBackups');
+
+      try {
+        const data = await api(`/api/plugins/${encodeURIComponent(pluginId)}/backups`);
+        const backups = data.backups || [];
+        if (!backups.length) {
+          listEl.innerHTML = `<div class="empty-state">${esc(t('empty.backups'))}</div>`;
+          return;
+        }
+        listEl.innerHTML = backups.map(b => `
+          <div class="scan-item" style="justify-content:space-between; align-items:center;">
+            <div>
+              <div class="card-title-row">
+                <strong class="mono">${esc(b.backupId)}</strong>
+                ${b.version ? `<span class="badge mono">v${esc(b.version)}</span>` : ''}
+                ${b.reason ? `<span class="badge">${esc(b.reason)}</span>` : ''}
+              </div>
+              <div class="muted" style="font-size:0.8rem; margin-top:3px;">
+                ${esc(fmtDate(b.createdAt))}${b.commitSha ? ` · commit ${esc(b.commitSha.slice(0, 7))}` : ''}
+              </div>
+            </div>
+            <button class="warn sm" onclick="doRollback('${esc(pluginId)}', '${esc(b.backupId)}')">↺ ${esc(t('actions.rollback'))}</button>
+          </div>
+        `).join('');
+      } catch (err) {
+        listEl.innerHTML = `<div class="empty-state">${esc(err.message)}</div>`;
+      }
+    }
+
+    async function doRollback(pluginId, backupId) {
+      if (!confirm(t('confirm.rollback', { name: pluginId, backup: backupId }))) return;
+      try {
+        await api(`/api/plugins/${encodeURIComponent(pluginId)}/rollback`, {
+          method: 'POST',
+          body: { backupId },
+        });
+        toast(`Rolled back ${pluginId}!`, 'success');
+        closeModal('modalBackups');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    // ---------------- Link Local Plugin ----------------
+    function openLinkModal(pluginId, repo = '', filePath = '', ref = '') {
+      state.linkPluginId = pluginId;
+      document.getElementById('linkModalTitle').textContent = t('link.title', { name: pluginId });
+      document.getElementById('linkRepoInput').value = repo;
+      document.getElementById('linkFilePathInput').value = filePath;
+      document.getElementById('linkRefInput').value = ref;
+      openModal('modalLink');
+    }
+
+    // ---------------- Settings ----------------
+    async function openSettingsModal() {
+      try {
+        const s = await api('/api/settings');
+        document.getElementById('setLang').value = s.defaultLanguage || state.lang;
+        document.getElementById('setCheckInterval').value = s.checkIntervalMinutes ?? 60;
+        document.getElementById('setMaxBackups').value = s.maxBackupsPerPlugin ?? 10;
+        document.getElementById('setGithubToken').value = s.hasGithubToken ? '__KEEP__' : '';
+        document.getElementById('setGithubToken').placeholder = s.hasGithubToken ? `Saved (${s.githubTokenPreview})` : 'ghp_...';
+        document.getElementById('setCatalogUrl').value = s.defaultCatalogUrl || '';
+        document.getElementById('setNdUrl').value = s.notediscoveryUrl || '';
+        document.getElementById('setNdConfig').value = s.notediscoveryConfig || '';
+        document.getElementById('setNdContainer').value = s.notediscoveryContainer || '';
+        document.getElementById('setDockerHost').value = s.dockerHost || '';
+        document.getElementById('setAutoRestart').checked = Boolean(s.autoRestartAfterUpdate);
+        document.getElementById('setWebhookUrl').value = s.hasWebhookUrl ? '__KEEP__' : '';
+        document.getElementById('setWebhookUrl').placeholder = s.hasWebhookUrl ? `Saved (${s.webhookHost})` : 'https://...';
+        document.getElementById('setWebhookEvents').value = (s.webhookEvents || []).join(',');
+        document.getElementById('setPathsInfo').textContent = `DATA_DIR: ${s.dataDir}  |  PLUGINS_DIR: ${s.pluginsDir}`;
+        openModal('modalSettings');
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }
+
+    // ---------------- Live Logs SSE ----------------
+    function connectLogsSSE() {
+      if (state.sse) state.sse.close();
+      const qs = state.token ? `?stream=1&token=${encodeURIComponent(state.token)}` : '?stream=1';
+      const sse = new EventSource(`/api/logs${qs}`);
+      state.sse = sse;
+      const statusEl = document.getElementById('sseStatus');
+      const box = document.getElementById('logBox');
+
+      sse.onopen = () => { statusEl.textContent = 'SSE: connected'; };
+      sse.onerror = () => { statusEl.textContent = 'SSE: reconnecting...'; };
+      sse.onmessage = ev => {
+        try {
+          const entry = JSON.parse(ev.data);
+          const line = document.createElement('div');
+          line.className = `log-line log-${entry.level || 'info'}`;
+          const ts = entry.timestamp ? new Date(entry.timestamp).toLocaleTimeString() : '';
+          line.innerHTML = `<span class="log-ts">${esc(ts)}</span>[${esc((entry.level || 'info').toUpperCase())}] ${esc(entry.message)}`;
+          box.appendChild(line);
+          while (box.children.length > 500) box.removeChild(box.firstChild);
+          box.scrollTop = box.scrollHeight;
+        } catch {}
+      };
+    }
+
+    // ---------------- Event Listeners ----------------
+    document.addEventListener('click', ev => {
+      const closeId = ev.target.dataset && ev.target.dataset.close;
+      if (closeId) closeModal(closeId);
+      if (ev.target.classList && ev.target.classList.contains('modal-backdrop')) {
+        ev.target.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.toggle('active', b === btn));
+        ['installed', 'available', 'sources', 'logs'].forEach(tab => {
+          document.getElementById(`panel-${tab}`).classList.toggle('hidden', tab !== state.activeTab);
+        });
+        document.getElementById('searchWrap').classList.toggle('hidden', state.activeTab === 'logs' || state.activeTab === 'sources');
+        document.getElementById('originFilter').classList.toggle('hidden', state.activeTab !== 'available');
+      });
+    });
+
+    document.querySelectorAll('.tab-btn[data-doctab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.doctab;
+        document.querySelectorAll('.tab-btn[data-doctab]').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('docsPanelReadme').classList.toggle('hidden', target !== 'readme');
+        document.getElementById('docsPanelConfig').classList.toggle('hidden', target !== 'config');
+        document.getElementById('docsPanelEnv').classList.toggle('hidden', target !== 'env');
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      if (state.overview) { renderInstalledTab(); renderAvailableTab(); }
+    });
+
+    document.getElementById('originFilter').addEventListener('change', e => {
+      state.originFilter = e.target.value;
+      if (state.overview) renderAvailableTab();
+    });
+
+    document.getElementById('langSelect').addEventListener('change', e => loadLanguage(e.target.value));
+    document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+    document.getElementById('btnScanRepo').addEventListener('click', () => openScannerPrefilled());
+    document.getElementById('btnRunScan').addEventListener('click', runRepoScan);
+    document.getElementById('btnScanAddOnly').addEventListener('click', () => commitScanSelection(false));
+    document.getElementById('btnScanInstall').addEventListener('click', () => commitScanSelection(true));
+    document.getElementById('btnSettings').addEventListener('click', openSettingsModal);
+    document.getElementById('btnClearLogs').addEventListener('click', () => { document.getElementById('logBox').innerHTML = ''; });
+    document.getElementById('btnDocsRefresh').addEventListener('click', () => {
+      if (state.docsPluginId) openDocs(state.docsPluginId, true);
+    });
+
+    document.getElementById('btnCheckUpdates').addEventListener('click', async () => {
+      const btn = document.getElementById('btnCheckUpdates');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/check', { method: 'POST', body: { refreshCatalog: false } });
+        toast(`Checked ${res.checked} plugin(s): ${res.updatesAvailable} update(s).`, 'success');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnRefreshCatalog').addEventListener('click', async () => {
+      const btn = document.getElementById('btnRefreshCatalog');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/catalog/refresh', { method: 'POST' });
+        toast(`Catalog refreshed: ${res.catalogTotal} plugin(s) available.`, 'success');
+        await refreshOverview(false);
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnUpdateAll').addEventListener('click', async () => {
+      const btn = document.getElementById('btnUpdateAll');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/plugins/update-all', { method: 'POST', body: {} });
+        toast(`Updated ${res.updated.length} plugin(s).`, res.failed.length ? 'warn' : 'success');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnRestartND').addEventListener('click', async () => {
+      if (!confirm(t('confirm.restart'))) return;
+      const btn = document.getElementById('btnRestartND');
+      btn.disabled = true;
+      toast(t('restart.restarting'), 'info');
+      try {
+        await api('/api/notediscovery/restart', { method: 'POST' });
+        toast(t('restart.restarted'), 'success');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnAckRestart').addEventListener('click', async () => {
+      await api('/api/notediscovery/ack-restart', { method: 'POST' });
+      await refreshOverview(false);
+    });
+
+    document.getElementById('btnDiffApply').addEventListener('click', async () => {
+      if (!state.diffPluginId) return;
+      const btn = document.getElementById('btnDiffApply');
+      btn.disabled = true;
+      try {
+        await api(`/api/plugins/${encodeURIComponent(state.diffPluginId)}/install`, {
+          method: 'POST',
+          body: { force: state.diffForce },
+        });
+        toast(`Updated ${state.diffPluginId}!`, 'success');
+        closeModal('modalDiff');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnConfirmLink').addEventListener('click', async () => {
+      if (!state.linkPluginId) return;
+      try {
+        await api(`/api/plugins/${encodeURIComponent(state.linkPluginId)}/link`, {
+          method: 'POST',
+          body: {
+            repo: document.getElementById('linkRepoInput').value.trim(),
+            filePath: document.getElementById('linkFilePathInput').value.trim(),
+            ref: document.getElementById('linkRefInput').value.trim(),
+          },
+        });
+        toast(`Linked ${state.linkPluginId}!`, 'success');
+        closeModal('modalLink');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('btnAddSourceConfirm').addEventListener('click', async () => {
+      const btn = document.getElementById('btnAddSourceConfirm');
+      btn.disabled = true;
+      try {
+        const res = await api('/api/sources', {
+          method: 'POST',
+          body: {
+            repo: document.getElementById('sourceRepoInput').value.trim(),
+            name: document.getElementById('sourceNameInput').value.trim(),
+            ref: document.getElementById('sourceRefInput').value.trim(),
+            subpath: document.getElementById('sourceSubpathInput').value.trim(),
+          },
+        });
+        toast(`Source added (${res.discoveredCount} plugin(s) found).`, 'success');
+        closeModal('modalSource');
+        await refreshOverview(false);
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btnSaveSettings').addEventListener('click', async () => {
+      try {
+        const payload = {
+          defaultLanguage: document.getElementById('setLang').value,
+          checkIntervalMinutes: Number(document.getElementById('setCheckInterval').value || 0),
+          maxBackupsPerPlugin: Number(document.getElementById('setMaxBackups').value || 10),
+          githubToken: document.getElementById('setGithubToken').value,
+          defaultCatalogUrl: document.getElementById('setCatalogUrl').value.trim(),
+          notediscoveryUrl: document.getElementById('setNdUrl').value.trim(),
+          notediscoveryConfig: document.getElementById('setNdConfig').value.trim(),
+          notediscoveryContainer: document.getElementById('setNdContainer').value.trim(),
+          dockerHost: document.getElementById('setDockerHost').value.trim(),
+          autoRestartAfterUpdate: document.getElementById('setAutoRestart').checked,
+          webhookUrl: document.getElementById('setWebhookUrl').value,
+          webhookEvents: document.getElementById('setWebhookEvents').value.trim(),
+        };
+        await api('/api/settings', { method: 'PUT', body: payload });
+        toast(t('settings.saved'), 'success');
+        closeModal('modalSettings');
+        await refreshOverview();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('btnTestWebhook').addEventListener('click', async () => {
+      try {
+        const val = document.getElementById('setWebhookUrl').value;
+        const body = val && val !== '__KEEP__' ? { webhookUrl: val } : {};
+        const res = await api('/api/webhook/test', { method: 'POST', body });
+        if (res.sent) toast('Webhook delivered!', 'success');
+        else toast(res.error || res.reason || 'Webhook not sent', 'warn');
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('btnExportBackup').addEventListener('click', () => {
+      const qs = state.token ? `?token=${encodeURIComponent(state.token)}` : '';
+      window.location.href = `/api/backup/export${qs}`;
+    });
+
+    document.getElementById('btnImportBackup').addEventListener('click', () => {
+      document.getElementById('importBackupFile').click();
+    });
+
+    document.getElementById('importBackupFile').addEventListener('change', async ev => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const res = await api('/api/backup/import', { method: 'POST', body: parsed });
+        toast(`Imported ${res.customPlugins} custom plugin(s), ${res.customSources} source(s).`, 'success');
+        await refreshOverview(false);
+      } catch (err) {
+        toast(err.message, 'error');
+      } finally {
+        ev.target.value = '';
+      }
+    });
+
+    document.getElementById('btnConfigYaml').addEventListener('click', async () => {
+      try {
+        const data = await api('/api/notediscovery/config');
+        document.getElementById('configYamlText').value = data.content || '';
+        document.getElementById('btnSaveConfigYaml').disabled = !data.writable;
+        openModal('modalConfigYaml');
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('btnSaveConfigYaml').addEventListener('click', async () => {
+      try {
+        await api('/api/notediscovery/config', {
+          method: 'PUT',
+          body: { content: document.getElementById('configYamlText').value },
+        });
+        toast(t('configEditor.saved'), 'success');
+        closeModal('modalConfigYaml');
+        await refreshOverview(false);
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('authLoginBtn').addEventListener('click', async () => {
+      state.token = document.getElementById('authTokenInput').value.trim();
+      localStorage.setItem('ndpm_token', state.token);
+      await bootstrap();
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      state.token = '';
+      localStorage.removeItem('ndpm_token');
+      showAuth();
+    });
+
+    // ---------------- Bootstrap ----------------
+    async function bootstrap() {
+      initTheme();
+      const i18nMeta = await fetch('/api/i18n').then(r => r.json());
+      const preferred = state.lang || i18nMeta.defaultLanguage || 'nl';
+      await loadLanguage(preferred);
+
+      const authHeaders = state.token ? { Authorization: `Bearer ${state.token}` } : {};
+      const auth = await fetch('/api/auth/status', { headers: authHeaders }).then(r => r.json());
+      state.authEnabled = Boolean(auth.authEnabled);
+      if (auth.authEnabled && !auth.authorized) {
+        showAuth();
+        return;
+      }
+
+      showMain();
+      connectLogsSSE();
+      await refreshOverview(true);
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "app": {
+    "name": "NoteDiscovery Plugin Manager",
+    "subtitle": "GitHub Plugin Sidecar voor NoteDiscovery"
+  },
+  "common": {
+    "loading": "Laden...",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "refresh": "Verversen",
+    "search": "Zoek plugins...",
+    "yes": "Ja",
+    "no": "Nee",
+    "online": "Online",
+    "offline": "Offline",
+    "never": "Nooit",
+    "unknown": "Onbekend",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd!",
+    "confirm": "Bevestigen",
+    "delete": "Verwijderen",
+    "theme": "Thema wisselen"
+  },
+  "auth": {
+    "title": "Toegang vereist",
+    "subtitle": "Vul het toegangstoken in (ingesteld via AUTH_TOKEN) om NoteDiscovery-plugins te beheren.",
+    "tokenPlaceholder": "Toegangstoken",
+    "loginBtn": "Ontgrendelen",
+    "logoutBtn": "Vergrendelen",
+    "invalidToken": "Ongeldig toegangstoken."
+  },
+  "header": {
+    "checkUpdates": "Check Updates",
+    "refreshCatalog": "Catalogus Verversen",
+    "scanRepo": "Repo Scannen / Toevoegen",
+    "updateAll": "Alles Updaten (__count__)",
+    "settings": "Instellingen",
+    "configYaml": "config.yaml"
+  },
+  "stats": {
+    "installed": "Geïnstalleerd",
+    "updates": "Updates Beschikbaar",
+    "catalog": "Catalogus Plugins",
+    "sources": "Repo Bronnen",
+    "notediscovery": "NoteDiscovery",
+    "lastCheck": "Laatste Controle"
+  },
+  "restart": {
+    "bannerTitle": "Herstart van NoteDiscovery vereist",
+    "bannerText": "Plugin-wijzigingen zijn opgeslagen in plugins/ en worden actief na een herstart van NoteDiscovery: __plugins__",
+    "restartNow": "NoteDiscovery Herstarten",
+    "acknowledge": "Handmatig herstart",
+    "restarting": "NoteDiscovery herstarten...",
+    "restarted": "NoteDiscovery is herstart!"
+  },
+  "tabs": {
+    "installed": "Geïnstalleerd",
+    "available": "Catalogus & Beschikbaar",
+    "sources": "Repo Bronnen",
+    "logs": "Live Logboek"
+  },
+  "badges": {
+    "enabled": "Actief",
+    "disabled": "Uitgeschakeld",
+    "updateAvailable": "Update Beschikbaar",
+    "upToDate": "Up-to-date",
+    "locallyModified": "Lokaal Aangepast",
+    "unmanaged": "Lokaal / Handmatig",
+    "defaultOrigin": "Standaard",
+    "customOrigin": "Eigen",
+    "sourceOrigin": "Bron",
+    "autoUpdate": "Auto-Update",
+    "pendingRestart": "Wacht op Herstart",
+    "installed": "Geïnstalleerd",
+    "hasRoutes": "API Routes",
+    "configured": "In config.yaml",
+    "notConfigured": "Niet in config.yaml",
+    "invalidSyntax": "Syntax-waarschuwing"
+  },
+  "actions": {
+    "install": "Installeren",
+    "update": "Updaten",
+    "reinstall": "Herinstalleren",
+    "diff": "Diff Bekijken",
+    "docs": "README & Config",
+    "backups": "Backups (__count__)",
+    "enable": "Inschakelen",
+    "disable": "Uitschakelen",
+    "uninstall": "Verwijderen",
+    "linkRepo": "Koppel GitHub Repo",
+    "removeCustom": "Verwijderen",
+    "autoUpdateToggle": "Auto-update",
+    "rollback": "Terugzetten naar deze backup",
+    "addSource": "Repo Bron Toevoegen",
+    "removeSource": "Bron Verwijderen",
+    "scanThisSource": "Plugins Bekijken"
+  },
+  "empty": {
+    "installed": "Nog geen plugins geïnstalleerd. Ga naar 'Catalogus & Beschikbaar' of klik op 'Repo Scannen / Toevoegen' om je eerste plugin te installeren.",
+    "available": "Nog geen catalogus-plugins gevonden. Klik op 'Catalogus Verversen' om de ingestelde repo-bronnen te scannen.",
+    "sources": "Geen repo-bronnen ingesteld.",
+    "backups": "Nog geen backups voor deze plugin. Backups worden automatisch gemaakt vóór elke update of verwijdering."
+  },
+  "scanner": {
+    "title": "GitHub Repo Scannen / Plugin Toevoegen",
+    "subtitle": "Plak een repository (eigenaar/repo), een map-URL of een directe .py-URL. Bevat een repo meerdere plugin-mappen, dan kun je er precies 1 kiezen om te installeren.",
+    "repoLabel": "GitHub Repository of URL",
+    "repoPlaceholder": "bijv. Radiotechniman/notediscovery_plugins of https://github.com/eigenaar/repo",
+    "refLabel": "Branch / Tag (optioneel)",
+    "refPlaceholder": "standaard branch",
+    "subpathLabel": "Submap filter (optioneel)",
+    "subpathPlaceholder": "bijv. plugins/contrib",
+    "scanBtn": "Repository Scannen",
+    "scanning": "Repository scannen...",
+    "foundCount": "__count__ plugin(s) gevonden in __repo__@__ref__",
+    "noneFound": "Geen NoteDiscovery-plugins (bestanden met een Plugin-class) gevonden op dit pad.",
+    "installSelected": "Geselecteerde Installeren",
+    "addToCatalog": "Alleen aan Catalogus Toevoegen",
+    "followAsSource": "Deze repo ook als Bron volgen",
+    "singleFileHint": "Alleen het .py-bestand wordt in NoteDiscovery's plugins/-map geplaatst; README & config-voorbeelden blijven netjes gecachet in de manager."
+  },
+  "diff": {
+    "title": "Code-diff bekijken — __name__",
+    "identical": "Het geïnstalleerde bestand is identiek aan de versie op GitHub.",
+    "localModWarn": "Waarschuwing: Dit plugin-bestand is lokaal aangepast. Updaten overschrijft je lokale wijzigingen (er wordt eerst een backup gemaakt).",
+    "stats": "+__added__ / -__removed__ regels | Lokaal: __current__ → GitHub: __remote__",
+    "applyUpdate": "Update Installeren",
+    "forceUpdate": "Backup maken & Lokaal Overschrijven"
+  },
+  "docs": {
+    "title": "Documentatie & Config — __name__",
+    "readmeTab": "README",
+    "configTab": "Config Voorbeeld",
+    "envTab": "Env Vars & Hooks",
+    "noReadme": "Geen README.md gevonden voor deze plugin.",
+    "noConfig": "Geen config.example.yaml gevonden voor deze plugin.",
+    "envVarsHeading": "Gevonden omgevingsvariabelen in code",
+    "hooksHeading": "Lifecycle Hooks",
+    "docstringHeading": "Module Docstring",
+    "refreshDocs": "Opnieuw ophalen van GitHub"
+  },
+  "backups": {
+    "title": "Backups & Rollback — __name__",
+    "subtitle": "Bij het terugzetten wordt automatisch eerst een backup van de huidige versie gemaakt."
+  },
+  "link": {
+    "title": "Lokale Plugin Koppelen — __name__",
+    "subtitle": "Koppel een GitHub-repository zodat NoteDiscovery Plugin Manager updates en diffs voor deze lokale plugin kan bijhouden.",
+    "repoLabel": "GitHub Repo of Blob-URL",
+    "filePathLabel": "Bestandspad in repo (optioneel indien automatisch vindbaar)",
+    "refLabel": "Branch / Tag (optioneel)",
+    "linkBtn": "Plugin Koppelen"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "general": "Algemeen & GitHub",
+    "integrations": "NoteDiscovery & Docker Sidecar",
+    "webhooks": "Notificaties & Backups",
+    "language": "Standaardtaal",
+    "githubToken": "GitHub Personal Access Token (optioneel)",
+    "githubTokenHint": "Verhoogt de GitHub API-limiet van 60 naar 5.000 req/uur en ondersteunt private repos. Laat ongewijzigd om huidige token te behouden.",
+    "catalogUrl": "Remote default_plugins.json URL (optioneel)",
+    "checkInterval": "Auto-check interval (minuten, 0 = uit)",
+    "maxBackups": "Max. backups per plugin",
+    "ndUrl": "NoteDiscovery URL (optioneel, bijv. http://notediscovery:8000)",
+    "ndConfig": "Gemounte NoteDiscovery config.yaml locatie (optioneel)",
+    "ndContainer": "NoteDiscovery Docker container-naam (optioneel, voor herstart-knop)",
+    "dockerHost": "Docker Host / Socket Proxy URL (optioneel, standaard /var/run/docker.sock)",
+    "autoRestart": "NoteDiscovery automatisch herstarten na plugin installatie/update",
+    "webhookUrl": "Webhook URL (Discord, ntfy, Gotify, Homey of generieke JSON)",
+    "webhookEvents": "Webhook events (komma-gescheiden)",
+    "testWebhook": "Webhook Testen",
+    "exportBackup": "Manager-config Exporteren",
+    "importBackup": "Manager-config Importeren",
+    "saved": "Instellingen opgeslagen."
+  },
+  "configEditor": {
+    "title": "NoteDiscovery config.yaml",
+    "subtitle": "Vóór elke opslag wordt automatisch een backup met tijdstempel opgeslagen in /data/backups/.",
+    "saveBtn": "config.yaml Opslaan",
+    "saved": "config.yaml opgeslagen!"
+  },
+  "sourcesModal": {
+    "title": "Repository Bron Toevoegen",
+    "subtitle": "Volg een GitHub-repository (of submap zoals plugins/contrib) zodat nieuwe plugins automatisch in je catalogus verschijnen.",
+    "nameLabel": "Weergavenaam (optioneel)",
+    "addBtn": "Bron Toevoegen & Scannen"
+  },
+  "confirm": {
+    "uninstall": "'__name__' verwijderen? Er blijft een backup bewaard in /data/backups/.",
+    "rollback": "'__name__' terugzetten naar backup __backup__?",
+    "restart": "NoteDiscovery container nu herstarten?",
+    "removeCustom": "'__name__' uit je eigen lijst verwijderen? (Het plugin-bestand wordt niet verwijderd.)",
+    "removeSource": "Repository bron '__name__' verwijderen?"
+  }
+}

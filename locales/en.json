@@ -1,0 +1,197 @@
+{
+  "app": {
+    "name": "NoteDiscovery Plugin Manager",
+    "subtitle": "Direct-from-GitHub Plugin Sidecar"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "refresh": "Refresh",
+    "search": "Search plugins...",
+    "yes": "Yes",
+    "no": "No",
+    "online": "Online",
+    "offline": "Offline",
+    "never": "Never",
+    "unknown": "Unknown",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "theme": "Toggle theme"
+  },
+  "auth": {
+    "title": "Authentication Required",
+    "subtitle": "Enter the access token configured via AUTH_TOKEN to manage NoteDiscovery plugins.",
+    "tokenPlaceholder": "Access token",
+    "loginBtn": "Unlock",
+    "logoutBtn": "Lock",
+    "invalidToken": "Invalid access token."
+  },
+  "header": {
+    "checkUpdates": "Check Updates",
+    "refreshCatalog": "Refresh Catalog",
+    "scanRepo": "Scan / Add Repo",
+    "updateAll": "Update All (__count__)",
+    "settings": "Settings",
+    "configYaml": "config.yaml"
+  },
+  "stats": {
+    "installed": "Installed",
+    "updates": "Updates Available",
+    "catalog": "Catalog Plugins",
+    "sources": "Repo Sources",
+    "notediscovery": "NoteDiscovery",
+    "lastCheck": "Last Check"
+  },
+  "restart": {
+    "bannerTitle": "NoteDiscovery restart required",
+    "bannerText": "Plugin changes are saved to plugins/ and will take effect after restarting NoteDiscovery: __plugins__",
+    "restartNow": "Restart NoteDiscovery",
+    "acknowledge": "I restarted manually",
+    "restarting": "Restarting NoteDiscovery...",
+    "restarted": "NoteDiscovery restarted!"
+  },
+  "tabs": {
+    "installed": "Installed",
+    "available": "Catalog & Available",
+    "sources": "Repo Sources",
+    "logs": "Live Logs"
+  },
+  "badges": {
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "updateAvailable": "Update Available",
+    "upToDate": "Up to Date",
+    "locallyModified": "Locally Modified",
+    "unmanaged": "Local / Unmanaged",
+    "defaultOrigin": "Default",
+    "customOrigin": "Custom",
+    "sourceOrigin": "Source",
+    "autoUpdate": "Auto-Update",
+    "pendingRestart": "Pending Restart",
+    "installed": "Installed",
+    "hasRoutes": "API Routes",
+    "configured": "In config.yaml",
+    "notConfigured": "Not in config.yaml",
+    "invalidSyntax": "Syntax Warning"
+  },
+  "actions": {
+    "install": "Install",
+    "update": "Update",
+    "reinstall": "Reinstall",
+    "diff": "View Diff",
+    "docs": "README & Config",
+    "backups": "Backups (__count__)",
+    "enable": "Enable",
+    "disable": "Disable",
+    "uninstall": "Uninstall",
+    "linkRepo": "Link GitHub Repo",
+    "removeCustom": "Remove",
+    "autoUpdateToggle": "Auto-update",
+    "rollback": "Rollback to this backup",
+    "addSource": "Add Repo Source",
+    "removeSource": "Remove Source",
+    "scanThisSource": "Browse Plugins"
+  },
+  "empty": {
+    "installed": "No plugins installed yet. Switch to 'Catalog & Available' or click 'Scan / Add Repo' to install your first plugin.",
+    "available": "No catalog plugins found yet. Click 'Refresh Catalog' to scan configured repository sources.",
+    "sources": "No repository sources configured.",
+    "backups": "No backups stored yet for this plugin. Backups are created automatically before every update or uninstall."
+  },
+  "scanner": {
+    "title": "Scan GitHub Repository / Add Plugin",
+    "subtitle": "Paste a repository (owner/repo), a folder URL, or a direct .py file URL. When a repo contains multiple plugin folders, you can select and install just one.",
+    "repoLabel": "GitHub Repository or URL",
+    "repoPlaceholder": "e.g. Radiotechniman/notediscovery_plugins or https://github.com/owner/repo",
+    "refLabel": "Branch / Tag (optional)",
+    "refPlaceholder": "default branch",
+    "subpathLabel": "Subfolder filter (optional)",
+    "subpathPlaceholder": "e.g. plugins/contrib",
+    "scanBtn": "Scan Repository",
+    "scanning": "Scanning repository...",
+    "foundCount": "Found __count__ plugin(s) in __repo__@__ref__",
+    "noneFound": "No NoteDiscovery plugins (files with a Plugin class) were found at this path.",
+    "installSelected": "Install Selected",
+    "addToCatalog": "Add to Catalog Only",
+    "followAsSource": "Also track this repo as a Source",
+    "singleFileHint": "Only the .py file is placed in NoteDiscovery's plugins/ folder; README & config examples stay cached in the manager."
+  },
+  "diff": {
+    "title": "Code Diff Preview — __name__",
+    "identical": "Installed file is identical to the remote version.",
+    "localModWarn": "Warning: This plugin file was modified locally. Installing the update will overwrite your local edits (a backup will be saved first).",
+    "stats": "+__added__ / -__removed__ lines | Local: __current__ → Remote: __remote__",
+    "applyUpdate": "Install Update",
+    "forceUpdate": "Backup & Overwrite Local Changes"
+  },
+  "docs": {
+    "title": "Documentation & Config — __name__",
+    "readmeTab": "README",
+    "configTab": "Config Example",
+    "envTab": "Detected Env Vars & Hooks",
+    "noReadme": "No README.md found for this plugin.",
+    "noConfig": "No config.example.yaml found for this plugin.",
+    "envVarsHeading": "Environment Variables Detected in Code",
+    "hooksHeading": "Lifecycle Hooks",
+    "docstringHeading": "Module Docstring",
+    "refreshDocs": "Re-fetch from GitHub"
+  },
+  "backups": {
+    "title": "Backups & Rollback — __name__",
+    "subtitle": "Restoring a backup automatically saves the current version first."
+  },
+  "link": {
+    "title": "Link Local Plugin — __name__",
+    "subtitle": "Attach a GitHub repository so NoteDiscovery Plugin Manager can track updates and diffs for this local plugin.",
+    "repoLabel": "GitHub Repo or Blob URL",
+    "filePathLabel": "File path inside repo (optional if auto-detectable)",
+    "refLabel": "Branch / Tag (optional)",
+    "linkBtn": "Link Plugin"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General & GitHub",
+    "integrations": "NoteDiscovery & Docker Sidecar",
+    "webhooks": "Notifications & Backups",
+    "language": "Default Language",
+    "githubToken": "GitHub Personal Access Token (optional)",
+    "githubTokenHint": "Increases GitHub rate limit from 60 to 5,000 req/hr and enables private repositories. Leave unchanged to keep current token.",
+    "catalogUrl": "Remote default_plugins.json URL (optional)",
+    "checkInterval": "Auto-check interval (minutes, 0 = disabled)",
+    "maxBackups": "Max backups per plugin",
+    "ndUrl": "NoteDiscovery URL (optional, e.g. http://notediscovery:8000)",
+    "ndConfig": "Mounted NoteDiscovery config.yaml path (optional)",
+    "ndContainer": "NoteDiscovery Docker container name (optional, for restart button)",
+    "dockerHost": "Docker Host / Socket Proxy URL (optional, defaults to /var/run/docker.sock)",
+    "autoRestart": "Automatically restart NoteDiscovery after plugin install/update",
+    "webhookUrl": "Webhook URL (Discord, ntfy, Gotify, Homey, or generic JSON)",
+    "webhookEvents": "Webhook events (comma-separated)",
+    "testWebhook": "Test Webhook",
+    "exportBackup": "Export Manager Config",
+    "importBackup": "Import Manager Config",
+    "saved": "Settings saved."
+  },
+  "configEditor": {
+    "title": "NoteDiscovery config.yaml",
+    "subtitle": "A timestamped backup is automatically saved to /data/backups/ before every write.",
+    "saveBtn": "Save config.yaml",
+    "saved": "config.yaml saved!"
+  },
+  "sourcesModal": {
+    "title": "Add Repository Source",
+    "subtitle": "Track a GitHub repository (or subfolder like plugins/contrib) so new plugins appear automatically in your catalog.",
+    "nameLabel": "Display Name (optional)",
+    "addBtn": "Add & Scan Source"
+  },
+  "confirm": {
+    "uninstall": "Uninstall '__name__'? A backup will be kept in /data/backups/.",
+    "rollback": "Roll back '__name__' to backup __backup__?",
+    "restart": "Restart NoteDiscovery container now?",
+    "removeCustom": "Remove '__name__' from your custom list? (Does not uninstall the plugin file.)",
+    "removeSource": "Remove repository source '__name__'?"
+  }
+}

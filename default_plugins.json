@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26T00:00:00Z",
+  "sources": [
+    {
+      "id": "radiotechniman-plugins",
+      "name": "Radiotechniman NoteDiscovery Plugins",
+      "repo": "Radiotechniman/notediscovery_plugins",
+      "ref": "main",
+      "subpath": "",
+      "description": "Community NoteDiscovery plugins maintained by Radiotechniman (monorepo with per-plugin folders)."
+    },
+    {
+      "id": "official-contrib",
+      "name": "NoteDiscovery Official Contrib",
+      "repo": "gamosoft/NoteDiscovery",
+      "ref": "main",
+      "subpath": "plugins/contrib",
+      "description": "Official opt-in community plugins included in the NoteDiscovery repository."
+    }
+  ],
+  "plugins": [
+    {
+      "id": "mealie_sync",
+      "name": "Mealie Intelligent Sync",
+      "repo": "Radiotechniman/notediscovery_plugins",
+      "ref": "main",
+      "subpath": "mealie_sync",
+      "filePath": "mealie_sync/mealie_sync.py",
+      "targetName": "mealie_sync.py",
+      "installMode": "file",
+      "description": "Periodically syncs Mealie recipes, meal plans, shopping lists, and cookbooks into an intelligently linked NoteDiscovery knowledge base."
+    }
+  ]
+}

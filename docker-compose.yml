@@ -1,0 +1,58 @@
+services:
+  notediscovery:
+    image: ghcr.io/gamosoft/notediscovery:latest
+    container_name: notediscovery
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./plugins:/app/plugins
+      # - ./config.yaml:/app/config.yaml
+
+  notediscovery-plugin-manager:
+    image: ghcr.io/radiotechniman/notediscovery-plugin-manager:latest
+    # Uncomment to build locally instead of pulling from GHCR:
+    # build: .
+    container_name: notediscovery-plugin-manager
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      - PORT=8088
+      - DEFAULT_LANGUAGE=nl
+      - DATA_DIR=/data
+      - PLUGINS_DIR=/plugins
+      - CHECK_INTERVAL_MINUTES=60
+      - MAX_BACKUPS_PER_PLUGIN=10
+      # Optional: protect the Web UI & API with a Bearer token
+      # - AUTH_TOKEN=change-me-to-a-strong-token
+      # Optional: GitHub Personal Access Token (5,000 req/hr & private repos)
+      # - GITHUB_TOKEN=ghp_...
+      # Optional: remote default_plugins.json catalog URL
+      # - DEFAULT_CATALOG_URL=https://raw.githubusercontent.com/Radiotechniman/notediscovery_plugins/main/default_plugins.json
+      # Optional: NoteDiscovery live health & /api/plugins/<id>/status integration
+      - NOTEDISCOVERY_URL=http://notediscovery:8000
+      # Optional: mount NoteDiscovery config.yaml to inspect/edit from the UI
+      # - NOTEDISCOVERY_CONFIG=/config/config.yaml
+      # Optional: enable 1-click NoteDiscovery restart via Docker socket or socket-proxy
+      # - NOTEDISCOVERY_CONTAINER=notediscovery
+      # - DOCKER_HOST=http://docker-socket-proxy:2375
+      # Optional: notifications (Discord, ntfy, Gotify, Homey webhook, or generic JSON)
+      # - WEBHOOK_URL=https://ntfy.sh/notediscovery-plugins
+    volumes:
+      - ./manager-data:/data          # Sidecar's own folder (state, custom list, backups, docs cache)
+      - ./plugins:/plugins            # Shared NoteDiscovery plugins/ folder
+      # - ./config.yaml:/config/config.yaml
+      # Optional (or use docker-socket-proxy below instead of mounting the raw socket):
+      # - /var/run/docker.sock:/var/run/docker.sock
+
+  # Optional: safer way to allow restarting only containers without exposing full Docker socket
+  # docker-socket-proxy:
+  #   image: tecnativa/docker-socket-proxy:latest
+  #   restart: unless-stopped
+  #   environment:
+  #     - CONTAINERS=1
+  #     - POST=1
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock:ro
